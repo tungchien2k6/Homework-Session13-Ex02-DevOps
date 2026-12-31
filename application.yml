@@ -1,0 +1,17 @@
+management:
+  endpoints:
+    web:
+      exposure:
+        # Chỉ mở duy nhất /actuator/health và /actuator/prometheus
+        include: health, prometheus
+        # Đóng tường minh các endpoint nguy hiểm
+        exclude: env, beans, shutdown, heapdump, threaddump
+  endpoint:
+    health:
+      show-details: when_authorized
+    shutdown:
+      enabled: false
+  metrics:
+    tags:
+      # Gắn nhãn tên ứng dụng để dễ phân biệt khi vẽ biểu đồ trên Grafana
+      application: ${spring.application.name:ecommerce-backend}

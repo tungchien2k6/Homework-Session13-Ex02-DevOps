@@ -1,0 +1,18 @@
+Trả lời câu hỏi bẫy về dependency còn thiếu
+Nếu bạn chỉ thêm spring-boot-starter-actuator mà 
+quên io.micrometer:micrometer-registry-prometheus:
+
+Spring Boot chỉ tạo ra endpoint /actuator/metrics 
+trả về dữ liệu dạng JSON (phục vụ người đọc hoặc 
+ứng dụng khác kiểm tra thủ công).
+
+Endpoint /actuator/prometheus sẽ không tồn tại 
+(trả về lỗi 404 Not Found), và Prometheus không 
+thể thu thập dữ liệu dạng văn bản thô (text/plain) 
+theo chuẩn của nó.
+
+Thư viện micrometer-registry-prometheus đóng vai 
+trò bộ chuyển đổi (registry), tự động thu thập số 
+liệu CPU, JVM Heap Memory, HTTP requests và phơi 
+bày ra đường dẫn /actuator/prometheus đúng định 
+dạng chuẩn Prometheus.
